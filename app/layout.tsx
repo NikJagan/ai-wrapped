@@ -8,6 +8,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Suspense } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,7 +43,7 @@ const bbhSans = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chatgpt-wrapped.vercel.app"),
+  metadataBase: new URL("https://chatgpt-wrapped-2025.vercel.app/"),
   title: "ChatGPT Wrapped 2025",
   description:
     "Unwrap your 2025 with ChatGPT. Visualize your chat history, token usage, and personality stats with beautiful, shareable cards. 100% private & local processing.",
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
     title: "ChatGPT Wrapped 2025",
     description:
       "See how you used ChatGPT in 2025. Your stats, tokens, and insights unwrapped.",
-    url: "https://chatgpt-wrapped.vercel.app",
+    url: "https://chatgpt-wrapped-2025.vercel.app/",
     siteName: "ChatGPT Wrapped 2025",
     images: [
       {
@@ -124,6 +125,7 @@ export default function RootLayout({
               <ThemeToggle />
             </div>
             <Toaster position="top-center" />
+            <Analytics />
           </WrappedDataProvider>
         </ThemeProvider>
       </body>
