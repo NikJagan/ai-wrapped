@@ -8,6 +8,14 @@ export function cn(...inputs: ClassValue[]) {
 // Model Name Formatter Utility
 export function formatModelName(modelSlug: string): string {
   const modelNameMap: Record<string, string> = {
+
+    // GPT-5.2 series
+    "gpt-5-2": "GPT-5.2",
+    "gpt-5-2-instant": "GPT-5.2 Instant",
+    "gpt-5-2-chat": "GPT-5.2 Chat",
+    "gpt-5-2-thinking": "GPT-5.2 Thinking",
+    "gpt-5-2-pro": "GPT-5.2 Pro",
+
     // GPT-5.1 series
     "gpt-5-1": "GPT-5.1",
     "gpt-5-1-instant": "GPT-5.1 Instant",
