@@ -22,6 +22,7 @@ import { MostRetryModelCard } from "@/components/cards/most-retry-model-card";
 import { PersonalizedMessageCard } from "@/components/cards/personalized-message-card";
 import { QuoteReplyCard } from "@/components/cards/quote-reply-card";
 import { CanvasStatsCard } from "@/components/cards/canvas-stats-card";
+import { EmDashCard } from "@/components/cards/em-dash-card";
 import { ChatGPTDataAnalysis } from "@/lib/data-analysis";
 import { calculateCost, getPricing } from "@/lib/pricing";
 import { IntroCard } from "@/components/cards/intro-card";
@@ -421,6 +422,14 @@ export const CARD_REGISTRY: CardConfig[] = [
     mode: "both",
     getData: (analysis) => ({
       count: analysis.getUserTargetedReplyCount(),
+    }),
+  },
+  {
+    id: "em-dash",
+    component: EmDashCard,
+    mode: "both",
+    getData: (analysis) => ({
+      count: analysis.getEmDashCount(),
     }),
   },
   {

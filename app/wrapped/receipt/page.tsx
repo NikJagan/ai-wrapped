@@ -13,6 +13,7 @@ import {
   FilePng,
   Sparkle,
   Receipt,
+  ChartLine,
 } from "@phosphor-icons/react";
 import { formatModelName } from "@/lib/utils";
 import { GlassButton } from "@/components/ui/glass-button";
@@ -289,7 +290,7 @@ export default function ReceiptPage() {
       {/* Header */}
       <header className="absolute top-0 left-0 right-0 z-50 p-6">
         <div className="max-w-7xl mx-auto">
-          <Link href="/">
+          <Link href="/" className="w-fit block">
             <button className="flex items-center space-x-2 text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-200 bg-white/20 dark:bg-white/10 backdrop-blur-md border border-white/30 dark:border-white/20 rounded-lg px-4 py-2 hover:bg-white/30 dark:hover:bg-white/20 cursor-pointer">
               <House size={20} />
               <span className="font-medium">Home</span>
@@ -347,29 +348,46 @@ export default function ReceiptPage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="space-y-3">
+              <div className="flex flex-row md:flex-col gap-1 md:gap-3">
                 <GlassButton
                   onClick={convertToPng}
                   disabled={isExporting}
-                  contentClassName="font-semibold flex items-center justify-center gap-2 w-full"
+                  className="flex-[2] md:w-full"
+                  contentClassName="font-semibold flex items-center justify-center gap-2 w-full px-4 sm:px-6"
                 >
                   {isExporting ? (
                     <>
                       <Spinner className="size-5" />
-                      <span>Exporting...</span>
+                      <span className="truncate">Exporting...</span>
                     </>
                   ) : (
                     <>
-                      <FilePng size={20} />
-                      <span>Export as PNG</span>
+                      <FilePng size={20} className="shrink-0" />
+                      <span className="truncate">Export as PNG</span>
                     </>
                   )}
                 </GlassButton>
 
-                <Link href="/wrapped" className="block">
-                  <GlassButton contentClassName="font-semibold flex items-center justify-center gap-2 w-full">
-                    <ArrowLeft size={20} />
-                    <span>Back to Cards</span>
+                <Link
+                  href="/wrapped/model-evolution"
+                  className="flex-1 md:w-full"
+                >
+                  <GlassButton
+                    className="w-full h-full"
+                    contentClassName="font-semibold flex items-center justify-center gap-2 w-full h-full px-2 sm:px-6"
+                  >
+                    <ChartLine size={20} className="shrink-0" />
+                    <span className="hidden md:inline">Model Evolution</span>
+                  </GlassButton>
+                </Link>
+
+                <Link href="/wrapped" className="flex-1 md:w-full">
+                  <GlassButton
+                    className="w-full h-full"
+                    contentClassName="font-semibold flex items-center justify-center gap-2 w-full h-full px-2 sm:px-6"
+                  >
+                    <ArrowLeft size={20} className="shrink-0" />
+                    <span className="hidden md:inline">Back to Cards</span>
                   </GlassButton>
                 </Link>
               </div>

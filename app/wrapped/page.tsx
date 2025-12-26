@@ -31,6 +31,8 @@ import {
   Lightning,
   Invoice,
   VideoCamera,
+  ChartLine,
+  Ghost,
 } from "@phosphor-icons/react";
 import { useVideoExport } from "@/hooks/use-video-export";
 import ProcessingOptionsModal from "@/components/processing-options-modal";
@@ -419,7 +421,7 @@ export default function WrappedPage() {
       {/* Header */}
       <header className="absolute top-0 left-0 right-0 z-50 p-6">
         <div className="max-w-7xl mx-auto">
-          <Link href="/">
+          <Link href="/" className="w-fit block">
             <button className="flex items-center space-x-2 text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white transition-colors duration-200 bg-white/20 dark:bg-white/10 backdrop-blur-md border border-white/30 dark:border-white/20 rounded-lg px-4 py-2 hover:bg-white/30 dark:hover:bg-white/20 cursor-pointer">
               <House size={20} />
               <span className="font-medium">Home</span>
@@ -700,7 +702,7 @@ export default function WrappedPage() {
 
               {/* Export buttons - order-3 on mobile (bottom), col-2 row-2 on desktop */}
               <div className="order-3 lg:col-start-2 lg:row-start-2 mt-4 lg:mt-0 lg:self-start">
-                <div className="inline-grid grid-cols-2 gap-2">
+                <div className="inline-grid grid-cols-2 gap-2 auto-rows-auto">
                   {/* Row 1: Export as PNG | Export as Video */}
                   <GlassButton
                     onClick={convertToPng}
@@ -745,7 +747,7 @@ export default function WrappedPage() {
                     )}
                   </GlassButton>
 
-                  {/* Row 2: View Receipt | Export All */}
+                  {/* Row 2: View Receipt | Model Evolution */}
                   <Link href="/wrapped/receipt" className="block">
                     <GlassButton contentClassName="font-semibold flex items-center gap-2">
                       <Receipt size={20} />
@@ -753,6 +755,14 @@ export default function WrappedPage() {
                     </GlassButton>
                   </Link>
 
+                  <Link href="/wrapped/model-evolution" className="block">
+                    <GlassButton contentClassName="font-semibold flex items-center gap-2">
+                      <ChartLine size={20} />
+                      Model Evolution
+                    </GlassButton>
+                  </Link>
+
+                  {/* Row 3: Export All | 404 */}
                   <GlassButton
                     onClick={handleExportAll}
                     disabled={isExportingAll}
@@ -771,7 +781,14 @@ export default function WrappedPage() {
                     )}
                   </GlassButton>
 
-                  {/* Row 3: Share | Upload Again */}
+                  <Link href="/404" className="block">
+                    <GlassButton contentClassName="font-semibold flex items-center gap-2">
+                      <Ghost size={20} />
+                      404
+                    </GlassButton>
+                  </Link>
+
+                  {/* Row 4: Share | Upload Again */}
                   <GlassButton
                     onClick={handleShare}
                     contentClassName="font-semibold flex items-center gap-2"
