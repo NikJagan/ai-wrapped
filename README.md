@@ -4,6 +4,8 @@
 
 AI Wrapped turns your ChatGPT and Claude chat exports into a Spotify Wrapped style set of shareable cards: how many chats you started, your busiest day, your streaks, the models you leaned on, and more. Everything runs in your browser. Your chats never leave your device.
 
+**Try it: [ai-wrapped-phi.vercel.app](https://ai-wrapped-phi.vercel.app)**
+
 **This is a fork of [ChatGPT Wrapped 2025](https://github.com/meetpateltech/chatgpt-wrapped-2025) by [Meet Patel](https://github.com/meetpateltech).** All the card designs, the analysis engine and the video export are his work. Go give the original a star.
 
 ---

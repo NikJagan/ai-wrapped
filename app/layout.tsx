@@ -43,7 +43,7 @@ const bbhSans = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ai-wrapped.vercel.app/"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ai-wrapped-phi.vercel.app/"),
   title: "AI Wrapped 2026: ChatGPT and Claude",
   description:
     "Unwrap your 2026 with ChatGPT and Claude. Visualize your chat history, token usage, and personality stats with shareable cards. 100% private & local processing.",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     title: "AI Wrapped 2026",
     description:
       "See how you used ChatGPT and Claude in 2026. Your stats, tokens, and insights unwrapped.",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://ai-wrapped.vercel.app/",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://ai-wrapped-phi.vercel.app/",
     siteName: "AI Wrapped 2026",
     images: [
       {
