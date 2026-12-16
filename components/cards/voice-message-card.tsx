@@ -69,7 +69,7 @@ export function VoiceMessageCard({
         {/* Bottom - Reply Count Info */}
         <div className="mb-8 space-y-1">
           <p className="font-bbh text-white text-2xl tracking-wide">
-            ChatGPT spoke back
+            AI spoke back
           </p>
           <p className="font-bbh text-white text-3xl tracking-wide">
             {replyCount.toLocaleString()} times

@@ -6,17 +6,18 @@ import { useDropzone } from "react-dropzone";
 import { FileText, Upload } from "@phosphor-icons/react";
 import ProcessingOptionsModal from "@/components/processing-options-modal";
 import { useWrappedDataContext } from "@/contexts/wrapped-data-context";
+import { parseExports } from "@/lib/import-adapters";
 
 export default function FileUpload() {
   const router = useRouter();
   const { setWrappedData } = useWrappedDataContext();
   const [isDragActive, setIsDragActive] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
     if (acceptedFiles.length > 0) {
-      setUploadedFile(acceptedFiles[0]);
+      setUploadedFiles(acceptedFiles);
       setShowModal(true);
     }
   }, []);
@@ -26,6 +27,7 @@ export default function FileUpload() {
     accept: {
       "application/json": [".json"],
     },
+    multiple: true,
     onDragEnter: () => setIsDragActive(true),
     onDragLeave: () => setIsDragActive(false),
     onDropAccepted: () => setIsDragActive(false),
@@ -33,11 +35,13 @@ export default function FileUpload() {
   });
 
   const handleOptionSelect = async (option: "normal" | "detailed") => {
-    if (!uploadedFile) return;
+    if (uploadedFiles.length === 0) return;
 
     try {
-      // Read file content
-      const fileContent = await uploadedFile.text();
+      // Read every file (ChatGPT and/or Claude exports) and merge them
+      const texts = await Promise.all(uploadedFiles.map((f) => f.text()));
+      const { conversations } = parseExports(texts);
+      const fileContent = JSON.stringify(conversations);
 
       // Store in context (in-memory) for the wrapped page to access
       setWrappedData(fileContent, option);
@@ -46,7 +50,7 @@ export default function FileUpload() {
       router.push("/wrapped");
     } catch (error) {
       console.error("Error reading file:", error);
-      alert("Failed to read file. Please try again.");
+      alert(error instanceof Error ? error.message : "Failed to read file. Please try again.");
     } finally {
       setShowModal(false);
     }
@@ -83,7 +87,7 @@ export default function FileUpload() {
               ) : (
                 <>
                   <p className="text-lg font-semibold text-black dark:text-white">
-                    Drag &apos;n&apos; drop your file here
+                    Drag &apos;n&apos; drop your files here
                   </p>
                   <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                     or click to select a file
@@ -93,7 +97,7 @@ export default function FileUpload() {
             </div>
             <FileText size={24} className="text-black/70 dark:text-white/70" />
             <p className="text-xs text-black/70 dark:text-white/70">
-              Accepts conversation.json files
+              ChatGPT and Claude conversations.json files. Drop both to combine them.
             </p>
           </div>
         </div>

@@ -405,12 +405,12 @@ function SharedWrappedContent() {
                   {/* Title Section */}
                   <div className="space-y-2">
                     <h1 className="font-sigmar text-5xl lg:text-7xl text-gray-900 dark:text-white leading-[1.1] tracking-tight">
-                      Shared ChatGPT
+                      Shared AI
                       <br />
-                      <span className="text-[#74AA9C]">Wrapped&apos;25</span>
+                      <span className="text-[#74AA9C]">Wrapped&apos;26</span>
                     </h1>
                     <p className="text-lg text-gray-600 dark:text-gray-400 mt-4">
-                      Someone shared their ChatGPT Wrapped with you!
+                      Someone shared their AI Wrapped with you!
                     </p>
                   </div>
                 </div>

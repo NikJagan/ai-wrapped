@@ -33,7 +33,7 @@ export function UsageCostCard({ count = -1 }: { count?: number }) {
         <div className="flex-1 flex items-center justify-center -mt-8">
           <div className="text-center">
             <p className="font-bbh text-white text-3xl tracking-wide opacity-90 mb-4">
-              ChatGPT worth
+              Your chats were worth
             </p>
             <div className="flex items-baseline justify-center gap-2">
               <span className="font-bbh text-white text-[88px] leading-none tracking-medium">

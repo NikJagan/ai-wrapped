@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import { ChatGPTDataAnalysis } from "@/lib/data-analysis";
 import { ProcessingMode } from "@/lib/card-registry";
+import { WRAPPED_YEAR } from "@/lib/config";
 
 interface WrappedDataState {
   isLoading: boolean;
@@ -65,8 +66,8 @@ export function useWrappedData(
           );
         }
 
-        // Create analysis instance with 2025 filter
-        const analysis = new ChatGPTDataAnalysis(jsonData, 2025);
+        // Create analysis instance filtered to the Wrapped year
+        const analysis = new ChatGPTDataAnalysis(jsonData, WRAPPED_YEAR);
 
         if (isCancelled) {
           analysis.cleanup();

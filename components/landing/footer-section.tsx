@@ -1,5 +1,6 @@
 "use client";
 
+import { WRAPPED_YEAR } from "@/lib/config";
 import { XLogo, GithubLogo } from "@phosphor-icons/react";
 
 export function Footer() {
@@ -20,9 +21,9 @@ export function Footer() {
                 style={{
                   WebkitTextStroke: "2px rgba(255, 255, 255, 0.6)",
                 }}
-                aria-label="2025"
+                aria-label={String(WRAPPED_YEAR)}
               >
-                2025
+                {WRAPPED_YEAR}
               </span>
             </div>
           </div>
@@ -34,7 +35,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/70 hover:text-white transition-colors duration-200"
-              aria-label="Twitter/X"
+              aria-label="Original author Meet Patel on X"
             >
               <XLogo
                 size={24}
@@ -43,11 +44,11 @@ export function Footer() {
               />
             </a>
             <a
-              href="https://github.com/meetpateltech/chatgpt-wrapped-2025"
+              href="https://github.com/NikJagan/ai-wrapped"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/70 hover:text-white transition-colors duration-200"
-              aria-label="GitHub"
+              aria-label="AI Wrapped on GitHub"
             >
               <GithubLogo
                 size={24}

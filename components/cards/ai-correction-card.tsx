@@ -46,7 +46,7 @@ export function AiCorrectionCard({ count = -1 }: { count?: number }) {
           <div className="flex items-center gap-3 mb-3">
             <div className="h-[2px] w-10 bg-white/30"></div>
             <p className="font-bbh text-white text-sm tracking-wide opacity-80">
-              ChatGPT can make mistakes.
+              AI can make mistakes.
             </p>
             <div className="h-[2px] flex-1 bg-white/30"></div>
           </div>

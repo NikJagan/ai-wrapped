@@ -1,5 +1,6 @@
 "use client";
 
+import { WRAPPED_YEAR } from "@/lib/config";
 import Link from "next/link";
 
 import { GlassButton } from "@/components/ui/glass-button";
@@ -76,18 +77,18 @@ export function HeroSection() {
 
           <div className="mb-6 flex justify-center">
             <span className="rounded-full border border-black/5 bg-black/[0.04] px-4 py-1 text-xs font-semibold uppercase tracking-[0.28em] text-black/50 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/40">
-              THE 2025 CHAT RECAP
+              THE {WRAPPED_YEAR} AI CHAT RECAP
             </span>
           </div>
 
           <h1 className="mx-auto max-w-3xl font-sigmar text-4xl leading-[1.1] tracking-tight text-gray-900 dark:text-white sm:text-5xl lg:text-6xl">
-            Your ChatGPT Year,
+            Your AI Year,
             <br />
             <span className="text-[#74AA9C]">Unwrapped</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-[#444444] dark:text-[#b8b8b8] sm:text-lg">
-            See how you used ChatGPT this year. Your stats, insights, and year
-            in review.
+            See how you used ChatGPT and Claude this year. Your stats, insights,
+            and year in review.
           </p>
 
           <div className="mt-8 flex justify-center">

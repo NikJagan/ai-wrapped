@@ -37,7 +37,7 @@ export function Card2025Text() {
           textShadow: "none",
         }}
       >
-        2025
+        {WRAPPED_YEAR}
       </span>
     </div>
   );
@@ -50,4 +50,5 @@ export function CardBackgroundElements() {
       <Card2025Text />
     </>
   );
-}
+}import { WRAPPED_YEAR } from "@/lib/config";
+

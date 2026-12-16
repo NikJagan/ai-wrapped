@@ -25,7 +25,7 @@ export function EmDashCard({ count = 0 }: { count?: number }) {
         {/* Top - "ChatGPT Generated" - Left aligned, stacked */}
         <div className="mt-16">
           <h2 className="font-bbh text-white text-5xl tracking-wide">
-            <div>ChatGPT</div>
+            <div>Your AI</div>
             <div className="ml-2">Generated</div>
           </h2>
         </div>

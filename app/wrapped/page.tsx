@@ -11,6 +11,7 @@ import {
   FlipCardStackHandle,
 } from "@/components/wrapped/flip-card-stack";
 import { useDropzone } from "react-dropzone";
+import { parseExports } from "@/lib/import-adapters";
 import {
   FileText,
   Upload,
@@ -64,7 +65,7 @@ export default function WrappedPage() {
   } = useWrappedDataContext();
   const [isDragActive, setIsDragActive] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [loadingPhrase, setLoadingPhrase] = useState(0);
   const [isExportingAll, setIsExportingAll] = useState(false);
   const [isAutoplay, setIsAutoplay] = useState(false);
@@ -123,13 +124,14 @@ export default function WrappedPage() {
 
   const onDrop = useCallback((acceptedFiles: File[]) => {
     if (acceptedFiles.length > 0) {
-      setUploadedFile(acceptedFiles[0]);
+      setUploadedFiles(acceptedFiles);
       setShowModal(true);
     }
   }, []);
 
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
+    multiple: true,
     accept: {
       "application/json": [".json"],
     },
@@ -140,14 +142,19 @@ export default function WrappedPage() {
   });
 
   const handleOptionSelect = async (option: "normal" | "detailed") => {
-    if (!uploadedFile) return;
+    if (uploadedFiles.length === 0) return;
     try {
-      const fileContentText = await uploadedFile.text();
-      setWrappedData(fileContentText, option);
+      const texts = await Promise.all(uploadedFiles.map((f) => f.text()));
+      const { conversations } = parseExports(texts);
+      setWrappedData(JSON.stringify(conversations), option);
       setShowModal(false);
     } catch (error) {
       console.error("Error reading file:", error);
-      alert("Failed to read file. Please try again.");
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Failed to read file. Please try again."
+      );
     }
   };
 
@@ -462,7 +469,7 @@ export default function WrappedPage() {
                   <h1 className="font-sigmar text-5xl lg:text-7xl text-gray-900 dark:text-white leading-[1.1] tracking-tight">
                     Get Your
                     <br />
-                    <span className="text-[#74AA9C]">Wrapped&apos;25</span>
+                    <span className="text-[#74AA9C]">Wrapped&apos;26</span>
                   </h1>
                 </div>
               )}
@@ -499,7 +506,7 @@ export default function WrappedPage() {
                     <button
                       onClick={() => {
                         clearWrappedData();
-                        setUploadedFile(null);
+                        setUploadedFiles([]);
                       }}
                       className="bg-red-600/90 hover:bg-red-600 dark:bg-red-500/90 dark:hover:bg-red-500 text-white font-semibold py-3 px-8 rounded-lg transition-colors shadow-lg"
                     >
@@ -531,15 +538,15 @@ export default function WrappedPage() {
                     <div className="text-center">
                       {isDragActive ? (
                         <p className="text-lg font-semibold text-black dark:text-white">
-                          Drop the file here!
+                          Drop the files here!
                         </p>
                       ) : (
                         <>
                           <p className="text-lg font-semibold text-black dark:text-white">
-                            Drag &apos;n&apos; drop your file here
+                            Drag &apos;n&apos; drop your files here
                           </p>
                           <p className="mt-1 text-sm text-black/70 dark:text-white/70">
-                            or click to select a file
+                            or click to select files
                           </p>
                         </>
                       )}
@@ -549,7 +556,7 @@ export default function WrappedPage() {
                       className="text-black/70 dark:text-white/70"
                     />
                     <p className="text-xs text-black/70 dark:text-white/70">
-                      Accepts conversation.json files
+                      ChatGPT and Claude conversations.json files. Drop both to combine them.
                     </p>
                   </div>
                 </div>
@@ -622,9 +629,9 @@ export default function WrappedPage() {
 
                 {/* Title */}
                 <h1 className="font-sigmar text-5xl lg:text-7xl text-gray-900 dark:text-white leading-[1.1] tracking-tight">
-                  Your ChatGPT
+                  Your AI
                   <br />
-                  <span className="text-[#74AA9C]">Wrapped&apos;25</span>
+                  <span className="text-[#74AA9C]">Wrapped&apos;26</span>
                 </h1>
               </div>
 
@@ -809,7 +816,7 @@ export default function WrappedPage() {
                   <GlassButton
                     onClick={() => {
                       clearWrappedData();
-                      setUploadedFile(null);
+                      setUploadedFiles([]);
                     }}
                     contentClassName="font-semibold flex items-center gap-2"
                   >

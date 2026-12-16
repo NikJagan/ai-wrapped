@@ -12,9 +12,9 @@ import { ScatteredBg } from "../ui/scattered-bg";
 const steps = [
   {
     step: "Step 1",
-    title: "Export Your ChatGPT Data",
+    title: "Export Your Chat Data",
     description:
-      "Navigate to ChatGPT and go to Profile → Settings → Data Controls. Click 'Export data' and wait for ChatGPT to prepare your data for download.",
+      "ChatGPT: Profile → Settings → Data Controls → 'Export data'. Claude: Settings → Privacy → 'Export data'. Do one or both.",
     imageDark: "https://ik.imagekit.io/chatgptwrapped/step-1-dark.png",
     imageLight: "https://ik.imagekit.io/chatgptwrapped/step-1-light.png",
     gradient: "from-sky-400/20 to-blue-600/20",
@@ -25,7 +25,7 @@ const steps = [
     step: "Step 2",
     title: "Download Data From Email",
     description:
-      "Check your email inbox for the download link from OpenAI. Click the link to download your data ZIP file, unzip it, and find the conversations.json file inside.",
+      "Check your email for the download link. Download the ZIP, unzip it, and find conversations.json inside (big ChatGPT exports may split it into conversations-000.json, -001 and so on).",
     imageDark: "https://ik.imagekit.io/chatgptwrapped/step-2-dark.png",
     imageLight: "https://ik.imagekit.io/chatgptwrapped/step-2-light.png",
     gradient: "from-orange-500/10 to-amber-500/10",
@@ -36,7 +36,7 @@ const steps = [
     step: "Step 3",
     title: "Upload and Get Your Wrapped",
     description:
-      "Upload your conversations.json file to create your personalized Wrapped experience.",
+      "Upload your conversations.json files. Drop your ChatGPT and Claude files together to get one combined Wrapped.",
     imageDark: "https://ik.imagekit.io/chatgptwrapped/step-3-dark.png",
     imageLight: "https://ik.imagekit.io/chatgptwrapped/step-3-light.png",
     gradient: "from-green-500/10 to-teal-500/10",
@@ -70,7 +70,7 @@ export function HowToUseSection() {
             Three Simple Steps
           </h2>
           <p className="font-sigmar mx-auto mt-4 max-w-2xl text-lg text-[#444444] dark:text-[#a1a1a6]">
-            Get your ChatGPT Wrapped in minutes
+            Get your AI Wrapped in minutes
           </p>
         </div>
 

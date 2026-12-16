@@ -1,5 +1,6 @@
 "use client";
 
+import { WRAPPED_YEAR } from "@/lib/config";
 import { UploadSimple, ArrowClockwise } from "@phosphor-icons/react";
 
 export function UploadIntroCard() {
@@ -101,7 +102,7 @@ export function UploadIntroCard() {
             textShadow: "none",
           }}
         >
-          2025
+          {WRAPPED_YEAR}
         </span>
       </div>
 

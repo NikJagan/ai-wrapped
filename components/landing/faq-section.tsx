@@ -14,24 +14,31 @@ const faqs: Array<{
   answer: string | React.ReactNode;
 }> = [
   {
-    question: "What is ChatGPT Wrapped?",
+    question: "What is AI Wrapped?",
     answer:
-      "ChatGPT Wrapped is a personalized year-in-review experience that analyzes your ChatGPT usage data. Similar to Spotify Wrapped, it creates beautiful, shareable cards showing your most interesting statistics, patterns, and insights from your conversations with ChatGPT.",
+      "AI Wrapped is a personalized year-in-review of your ChatGPT and Claude chats. Similar to Spotify Wrapped, it creates shareable cards with your most interesting stats, patterns and insights. It is built on ChatGPT Wrapped 2025 by Meet Patel.",
   },
   {
     question: "Is my data safe?",
     answer:
-      "Absolutely! Your data privacy is our top priority. All processing happens locally in your browser - your conversations.json file never leaves your device or gets uploaded to any servers. We don't store, collect, or have access to any of your ChatGPT data.",
+      "Absolutely! Your data privacy is our top priority. All processing happens locally in your browser - your conversations.json file never leaves your device or gets uploaded to any servers. We don't store, collect, or have access to any of your chat data.",
   },
   {
     question: "Is this project open source?",
     answer: (
       <>
-        Yes! This project is 100% open source. I believe in full transparency,
-        especially when it comes to handling your data. You can view the entire
-        source code, see exactly how it works, or even contribute on{" "}
+        Yes! AI Wrapped is open source (MIT), a fork of{" "}
         <a
           href="https://github.com/meetpateltech/chatgpt-wrapped-2025"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#111111] dark:text-[#f5f5f7] underline hover:opacity-80 transition-opacity font-semibold"
+        >
+          ChatGPT Wrapped 2025 by Meet Patel
+        </a>{" "}
+        with Claude support added. You can read the whole source code or contribute on{" "}
+        <a
+          href="https://github.com/NikJagan/ai-wrapped"
           target="_blank"
           rel="noopener noreferrer"
           className="text-[#111111] dark:text-[#f5f5f7] underline hover:opacity-80 transition-opacity font-semibold"
@@ -43,9 +50,9 @@ const faqs: Array<{
     ),
   },
   {
-    question: "How do I get my ChatGPT data?",
+    question: "How do I get my ChatGPT or Claude data?",
     answer:
-      "Go to ChatGPT, click on your profile, navigate to Settings > Data Controls, and click 'Export data'. OpenAI will email you a download link within a few hours. Download the ZIP file and extract the conversations.json file to upload here.",
+      "ChatGPT: Settings > Data Controls > 'Export data'. Claude: Settings > Privacy > 'Export data'. Each emails you a download link. Download the ZIP, extract conversations.json, and upload it here. Claude's export doesn't say which model answered, so Claude chats show up as 'Claude' on the model cards.",
   },
   {
     question: "What insights can I discover?",
@@ -63,9 +70,9 @@ const faqs: Array<{
       "That depends on the mode you choose! Normal mode is nearly instant, just a few seconds. Detailed mode takes a bit longer (up to 30-60 seconds for large files) because it's performing a deep analysis of every chat message to calculate your token and cost data, and more.",
   },
   {
-    question: "Is this an official Wrapped from ChatGPT?",
+    question: "Is this official?",
     answer:
-      "No, this is an independent, unofficial project created by a heavy ChatGPT user (just like you!). It is not affiliated with or endorsed by OpenAI. I just wanted to build a fun tool for the community to see their AI year in a new way!",
+      "No. It is an independent, unofficial fan project, not affiliated with or endorsed by OpenAI or Anthropic. The original ChatGPT Wrapped was built by Meet Patel; this version adds Claude exports and the 2026 year.",
   },
 ];
 
@@ -83,7 +90,7 @@ export function FAQSection() {
               Frequently Asked Questions
             </h2>
             <p className="mt-4 text-base text-[#444444] dark:text-[#b8b8b8]">
-              Everything you need to know about ChatGPT Wrapped.
+              Everything you need to know about AI Wrapped.
             </p>
             <div className="mt-8 hidden lg:flex justify-start">
               <LogoIcon className="w-48 h-48 opacity-80 hover:animate-[squeeze_0.6s_cubic-bezier(0.175,0.885,0.32,1.275)]" />

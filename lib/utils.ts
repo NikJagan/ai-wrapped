@@ -59,6 +59,9 @@ export function formatModelName(modelSlug: string): string {
     "text-davinci-002-render-sha": "GPT-3.5",
     "text-davinci-002-render": "GPT-3.5",
 
+    // Claude (the Claude export does not say which model answered)
+    claude: "Claude",
+
     // Unknown
     unknown: "Unknown Model",
   };
@@ -73,6 +76,7 @@ export function formatModelName(modelSlug: string): string {
     .split("-")
     .map((word) => {
       // Capitalize first letter, keep rest as-is for model numbers
+      if (word === "gpt") return "GPT";
       if (word.match(/^[a-z]+$/)) {
         return word.charAt(0).toUpperCase() + word.slice(1);
       }

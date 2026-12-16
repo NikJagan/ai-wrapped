@@ -1,5 +1,6 @@
 "use client";
 
+import { WRAPPED_YEAR } from "@/lib/config";
 import { Trophy } from "@phosphor-icons/react";
 import { CardBackgroundElements } from "./card-backgrounds";
 import { formatModelName } from "@/lib/utils";
@@ -78,7 +79,7 @@ export function TopModelCard({
           <div className="flex justify-center">
             <div className="bg-white/15 backdrop-blur-md rounded-lg px-6 py-2.5 border border-white/30">
               <p className="font-bbh text-white text-sm tracking-[0.3em] uppercase">
-                Your 2025 MVP
+                Your {WRAPPED_YEAR} MVP
               </p>
             </div>
           </div>

@@ -32,7 +32,7 @@ export function GratitudeCard({ count = 1234 }: { count?: number }) {
           <h2 className="font-bbh text-white text-5xl tracking-wide">
             <div>You</div>
             <div className="ml-2">Thanked</div>
-            <div className="ml-2 mt-1">ChatGPT</div>
+            <div className="ml-2 mt-1">your AI</div>
           </h2>
         </div>
 

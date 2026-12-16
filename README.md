@@ -1,145 +1,71 @@
-# ChatGPT Wrapped 2025
+# AI Wrapped 2026
 
-> Your ChatGPT Year, Unwrapped ✨
+> Your ChatGPT and Claude year, unwrapped.
 
-![OG Image](./public/opengraph.webp)
+AI Wrapped turns your ChatGPT and Claude chat exports into a Spotify Wrapped style set of shareable cards: how many chats you started, your busiest day, your streaks, the models you leaned on, and more. Everything runs in your browser. Your chats never leave your device.
 
-A beautiful, privacy-first year-in-review made just for your ChatGPT conversations. See your stats, patterns, and highlights come to life through clean visuals and interactive cards, with all your data staying on your device.
-
----
-
-## Features
-
-- **Beautiful Visual Cards** - Get stunning, Instagram-worthy cards showcasing your ChatGPT stats
-- **100% Private** - All processing happens locally in your browser - your data never leaves your device
-- **Comprehensive Insights** - Discover your total chats, messages, token usage, favorite models, and more
-- **Lightning Fast** - Choose between Normal mode (instant) or Detailed mode (deep analysis)
-- **Easy Sharing** - Export individual cards as PNGs, download all cards as ZIP, or create a video
-- **Smart Analysis** - Track your peak usage times, most active days, streaks, and usage patterns
-- **Cost Tracking** - See your estimated token costs and usage breakdowns (Detailed mode)
-- **Dark Mode** - Beautiful dark theme support for comfortable viewing
-- **Responsive Design** - Works perfectly on desktop, tablet, and mobile devices
+**This is a fork of [ChatGPT Wrapped 2025](https://github.com/meetpateltech/chatgpt-wrapped-2025) by [Meet Patel](https://github.com/meetpateltech).** All the card designs, the analysis engine and the video export are his work. Go give the original a star.
 
 ---
 
-## Getting Started
+## What this fork adds
 
-### Prerequisites
+- **Claude support.** Upload your Claude `conversations.json` and it is read alongside ChatGPT.
+- **Both apps in one Wrapped.** Drop your ChatGPT and Claude files together and you get one combined year.
+- **Split ChatGPT exports.** Big ChatGPT exports come as `conversations-000.json`, `-001` and so on. Drop all of them at once.
+- **2026.** Stats are filtered to the 2026 calendar year. Change `WRAPPED_YEAR` in `lib/config.ts` to use another year.
+- Copy on the cards is app-neutral ("AI responded 133 times" instead of naming one app).
 
-- Node.js 20+ (or Bun)
-- npm, pnpm, or bun package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/meetpateltech/chatgpt-wrapped-2025.git
-   ```
-
-2. **Navigate to the project directory**
-   ```bash
-   cd chatgpt-wrapped-2025
-   ```
-
-3. **Install dependencies**
-   ```bash
-   # Using npm
-   npm install
-   
-   # Using pnpm
-   pnpm install
-   
-   # Using bun
-   bun install
-   ```
-
-4. **Run the development server**
-   ```bash
-   # Using npm
-   npm run dev
-   
-   # Using pnpm
-   pnpm dev
-   
-   # Using bun
-   bun dev
-   ```
-
-5. **Open your browser**
-   
-   Navigate to [http://localhost:3000](http://localhost:3000) to see the application.
+One limit: Claude's export does not record which model answered, so Claude chats show up as "Claude" on the model cards.
 
 ---
 
-## How to Use
+## How to use it
 
-1. **Export Your ChatGPT Data**
-   - Go to ChatGPT → Profile → Settings → Data Controls
-   - Click "Export data" and wait for the email
-
-2. **Download & Extract**
-   - Check your email for the download link from OpenAI
-   - Download the ZIP file and extract `conversations.json`
-
-3. **Upload & Get Wrapped**
-   - Upload your `conversations.json` file
-   - Choose Normal (fast) or Detailed (comprehensive) analysis
-   - Explore your personalized Wrapped cards!
+1. **Export your data**
+   - ChatGPT: Profile > Settings > Data Controls > Export data
+   - Claude: Settings > Privacy > Export data
+2. **Download and unzip** the file each app emails you. Find `conversations.json` inside (ChatGPT may split it into `conversations-000.json`, `-001` and so on).
+3. **Upload** one file or all of them together, pick Normal (fast) or Detailed (deeper stats), and flick through your cards.
+4. **Share.** Save single cards as PNG, download all of them as a ZIP, or export a video.
 
 ---
 
-## Tech Stack
+## Run it yourself
 
-- **Framework:** [Next.js](https://nextjs.org/)
-- **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Animations:** [Framer Motion](https://motion.dev/)
-- **UI Components:** [Shadcn/UI](https://ui.shadcn.com/) & [Fancy Components](https://www.fancycomponents.dev/)
-- **Video Export:** [FFmpeg.wasm](https://www.ffmpeg.org/)
-- **Icons:** [Phosphor Icons](https://phosphoricons.com/)
+Needs Node.js 20+ (or Bun).
 
----
+```bash
+git clone https://github.com/NikJagan/ai-wrapped.git
+cd ai-wrapped
+npm install        # or: bun install
+npm run dev        # or: bun dev
+```
 
-## Contributing
+Open [http://localhost:3000](http://localhost:3000).
 
-Contributions are welcome! Whether it's:
-
-- Reporting bugs
-- Suggesting new features
-- Submitting pull requests
-- Improving documentation
-- Enhancing the UI/UX
-
-Please feel free to open an issue or submit a pull request. For major changes, please open an issue first to discuss what you would like to change.
-
-### Development Guidelines
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+To deploy, set `NEXT_PUBLIC_SITE_URL` to your site's address so the share images point to the right place.
 
 ---
 
-## License
+## Privacy
 
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-## Acknowledgments
-
-- Inspired by Spotify Wrapped
-- Built with ❤️ for the ChatGPT community
-- Special thanks to [v0](https://v0.dev/), [Cursor](https://cursor.com/) and [Claude](https://claude.ai/code/) for adding their magic touch
+The files are read and analysed in your browser. Nothing is uploaded to a server.
 
 ---
 
-## ⚠️ Disclaimer
+## Tech stack
 
-This is an **unofficial** project and is not affiliated with or endorsed by OpenAI. All ChatGPT data processing happens locally in your browser for maximum privacy.
+Next.js, TypeScript, Tailwind CSS, Framer Motion, shadcn/ui and Fancy Components, FFmpeg.wasm for video export, Phosphor Icons. Same as the original.
 
 ---
 
-**Made with ❤️ by the community**
+## Credits and licence
+
+- Original project: [ChatGPT Wrapped 2025](https://github.com/meetpateltech/chatgpt-wrapped-2025) by [Meet Patel](https://github.com/meetpateltech), MIT licence.
+- Claude support and 2026 changes: [NikJagan](https://github.com/NikJagan).
+- Released under the [MIT Licence](LICENSE). The original copyright notice is kept.
+
+## Disclaimer
+
+An unofficial fan project. Not affiliated with or endorsed by OpenAI or Anthropic.

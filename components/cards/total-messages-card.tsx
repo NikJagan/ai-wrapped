@@ -1,6 +1,6 @@
 "use client";
 
-import { UserCircle, OpenAiLogo, Gear, Wrench } from "@phosphor-icons/react";
+import { UserCircle, Robot, Gear, Wrench } from "@phosphor-icons/react";
 import { CardBackgroundElements } from "./card-backgrounds";
 
 export function TotalMessagesCard({
@@ -113,11 +113,11 @@ export function TotalMessagesCard({
           {/* AI Response Count - Left Side */}
           <div className="flex items-center gap-3">
             <div className="flex-shrink-0 bg-white/50 rounded-full p-2 shadow-md">
-              <OpenAiLogo size={28} className="dark:text-black" />
+              <Robot size={28} className="dark:text-black" />
             </div>
             <div className="bg-white/20 backdrop-blur-sm rounded-2xl rounded-tl-sm px-4 py-2.5 shadow-md border border-white/30">
               <p className="font-bbh text-slate-900 text-[13px] leading-tight">
-                ChatGPT responded {aiResponseCount.toLocaleString()} times
+                AI responded {aiResponseCount.toLocaleString()} times
               </p>
             </div>
           </div>

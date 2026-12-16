@@ -340,7 +340,7 @@ export default function ReceiptPage() {
 
                 <div className="space-y-2">
                   <h1 className="font-sigmar text-5xl lg:text-7xl text-gray-900 dark:text-white leading-[1.1] tracking-tight">
-                    Your ChatGPT
+                    Your AI
                     <br />
                     <span className="text-[#74AA9C]">Wrapped Receipt</span>
                   </h1>

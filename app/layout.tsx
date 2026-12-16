@@ -43,34 +43,35 @@ const bbhSans = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chatgpt-wrapped-2025.vercel.app/"),
-  title: "ChatGPT Wrapped 2025",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ai-wrapped.vercel.app/"),
+  title: "AI Wrapped 2026: ChatGPT and Claude",
   description:
-    "Unwrap your 2025 with ChatGPT. Visualize your chat history, token usage, and personality stats with beautiful, shareable cards. 100% private & local processing.",
+    "Unwrap your 2026 with ChatGPT and Claude. Visualize your chat history, token usage, and personality stats with shareable cards. 100% private & local processing.",
   keywords: [
     "chatgpt",
     "chatgpt wrapped",
-    "chatgpt wrapped 2025",
-    "chatgpt wrapped 25",
+    "chatgpt wrapped 2026",
+    "claude wrapped",
+    "claude wrapped 2026",
     "chatgpt recap",
-    "chatgpt recap 2025",
+    "chatgpt recap 2026",
     "chatgpt year in review",
-    "chatgpt year in review 2025",
+    "chatgpt year in review 2026",
     "ai wrapped",
-    "ai wrapped 2025",
+    "ai wrapped 2026",
   ],
   openGraph: {
-    title: "ChatGPT Wrapped 2025",
+    title: "AI Wrapped 2026",
     description:
-      "See how you used ChatGPT in 2025. Your stats, tokens, and insights unwrapped.",
-    url: "https://chatgpt-wrapped-2025.vercel.app/",
-    siteName: "ChatGPT Wrapped 2025",
+      "See how you used ChatGPT and Claude in 2026. Your stats, tokens, and insights unwrapped.",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://ai-wrapped.vercel.app/",
+    siteName: "AI Wrapped 2026",
     images: [
       {
         url: "/opengraph.webp",
         width: 1200,
         height: 630,
-        alt: "ChatGPT Wrapped 2025",
+        alt: "AI Wrapped 2026",
       },
     ],
     locale: "en_US",
@@ -78,9 +79,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ChatGPT Wrapped 2025",
+    title: "AI Wrapped 2026",
     description:
-      "See how you used ChatGPT in 2025. Your stats, tokens, and insights unwrapped.",
+      "See how you used ChatGPT and Claude in 2026. Your stats, tokens, and insights unwrapped.",
     images: [
       {
         url: "/opengraph.webp",
